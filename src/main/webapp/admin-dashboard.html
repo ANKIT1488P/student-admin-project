@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-manage.html">Manage Courses</a>
+  <a href="LogoutServlet">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+  <div class="card">
+    <h3>Total Students</h3>
+    <h1 id="totalStudents">0</h1>
+  </div>
+
+  <div class="card">
+    <h3>Total Remaining Fee</h3>
+    <h1 id="totalFee">₹0</h1>
+  </div>
+</div>
+
+<table id="studentTable">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Remaining Fee</th>
+<th>Action</th>
+</tr>
+</table>
+
+</div>
+
+<script>
+fetch("AdminServlet")
+.then(res=>res.json())
+.then(data=>{
+
+let total=0;
+document.getElementById("totalStudents").innerText=data.length;
+
+data.forEach(s=>{
+total+=s.remainingFee;
+
+document.getElementById("studentTable").innerHTML+=`
+<tr>
+<td>${s.name}</td>
+<td>${s.email}</td>
+<td>₹${s.remainingFee}</td>
+<td>
+<a class="btn" href="student-detail.html?id=${s.id}">View</a>
+<a class="btn delete" href="DeleteStudentServlet?id=${s.id}"
+onclick="return confirm('Delete student?')">Delete</a>
+</td>
+</tr>`;
+});
+
+document.getElementById("totalFee").innerText="₹"+total;
+});
+</script>
+
+</body>
+</html>

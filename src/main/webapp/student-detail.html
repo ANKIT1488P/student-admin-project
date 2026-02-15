@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Details</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-manage.html">Manage Courses</a>
+  <a href="LogoutServlet">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Student Details</h1>
+<br>
+
+<div class="student-card">
+
+<!-- LEFT PROFILE -->
+<div class="student-left">
+  <img id="studentPhoto" src="images/default.png" class="avatar">
+  <h3 id="studentName"></h3>
+  <p id="studentEmail"></p>
+</div>
+
+<!-- RIGHT INFO -->
+<div class="student-right">
+
+<div class="info-grid">
+  <div><b>Phone:</b> <span id="phone"></span></div>
+  <div><b>Course:</b> <span id="course"></span></div>
+  <div><b>Subject:</b> <span id="subject"></span></div>
+  <div><b>Address:</b> <span id="address"></span></div>
+</div>
+
+<div class="fee-grid">
+  <div class="fee-box">
+    <p>Total Fee</p>
+    <h3 id="totalFee"></h3>
+  </div>
+
+  <div class="fee-box">
+    <p>Paid Fee</p>
+    <h3 id="paidFee"></h3>
+  </div>
+
+  <div class="fee-box">
+    <p>Remaining</p>
+    <h3 id="remainingFee"></h3>
+  </div>
+</div>
+
+<input type="number" id="payAmount" placeholder="Enter paid amount">
+<br>
+
+<button class="btn" id="updateFeeBtn">Update Fee</button>
+<button class="btn" id="alertBtn">Send Fee Alert</button>
+
+<p id="msg"></p>
+
+</div>
+</div>
+
+</div>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+fetch("StudentDetailServlet?id=" + id)
+.then(r => r.json())
+.then(s => {
+
+ studentName.innerText = s.name;
+ studentEmail.innerText = s.email;
+ phone.innerText = s.phone;
+ course.innerText = s.course;
+ subject.innerText = s.subject;
+ address.innerText = s.address;
+
+ totalFee.innerText = "₹"+s.totalFee;
+ paidFee.innerText = "₹"+s.paidFee;
+ remainingFee.innerText = "₹"+s.remainingFee;
+
+ // 🔥 FINAL PHOTO FIX
+studentPhoto.src = "images/" + s.photo + "?t=" + new Date().getTime();
+
+
+ if (s.remainingFee === 0) {
+   updateFeeBtn.disabled = true;
+   alertBtn.disabled = true;
+   msg.innerText = "All fees paid successfully";
+   msg.style.color = "green";
+ }
+});
+
+updateFeeBtn.onclick = () => {
+ const amt = payAmount.value;
+ if (!amt) return alert("Enter amount");
+
+ fetch("UpdateFeeServlet", {
+   method:"POST",
+   headers:{"Content-Type":"application/x-www-form-urlencoded"},
+   body:`studentId=${id}&paidAmount=${amt}`
+ }).then(()=>location.reload());
+};
+
+alertBtn.onclick = () => {
+ fetch("FeeAlertServlet?studentId="+id)
+ .then(res => res.text())
+ .then(data => alert(data));
+};
+</script>
+
+
+</body>
+</html>

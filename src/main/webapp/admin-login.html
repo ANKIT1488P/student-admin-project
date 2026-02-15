@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-container">
+
+    <div class="auth-left">
+      <h2>Welcome Admin</h2>
+      <p>Login to manage students, courses and fees</p>
+    </div>
+
+    <div class="auth-right">
+      <div class="center-card">
+        <h2>Admin Login</h2>
+
+        <div id="msg" style="text-align:center;margin-bottom:10px;"></div>
+
+        <!-- 🔥 FIXED ACTION -->
+        <form action="LoginServlet" method="post">
+          <input type="hidden" name="loginRole" value="admin">
+
+          <input type="email" name="email" placeholder="Admin Email" required>
+
+          <div class="password-box">
+            <input type="password" id="adminPass" name="password" placeholder="Password" required>
+            <i class="fa-solid fa-eye" onclick="togglePassword('adminPass', this)"></i>
+          </div>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <div class="link">
+          <a href="forgot-password.html">Forgot Password?</a><br>
+          <a href="signup.html?from=admin">Create Account</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Create Account</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+<div class="auth-container">
+
+<div class="auth-left">
+<h2>Join Us</h2>
+<p>Create your account and start managing your academic data.</p>
+</div>
+
+<div class="auth-right">
+<div class="center-card">
+
+<h2>Create Account</h2>
+
+<form action="SignupServlet" method="post">
+
+<!-- 🔥 ROLE SELECT (MAIN FIX) -->
+<select name="role" required>
+  <option value="">Select Role</option>
+  <option value="student">Student</option>
+  <option value="admin">Admin</option>
+</select>
+
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email" required>
+
+<div class="password-box">
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<button type="submit">Signup</button>
+</form>
+
+<br>
+
+<!-- 🔥 LOGIN LINKS -->
+<div class="link">
+<a href="student-login.html">Student Login</a> |
+<a href="admin-login.html">Admin Login</a>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

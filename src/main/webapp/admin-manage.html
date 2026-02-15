@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Manage Courses</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-manage.html">Manage Courses</a>
+  <a href="LogoutServlet">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Manage Courses & Subjects</h1>
+
+<div class="form-box">
+<form action="CourseSubjectServlet" method="post">
+
+<input name="courseName" placeholder="Course Name" required>
+<input name="fee" type="number" placeholder="Course Fee" required>
+<input name="subjectName" placeholder="Subject Name" required>
+
+<button class="btn" type="submit">Save Course & Subject</button>
+
+</form>
+</div>
+
+<br>
+
+<table id="courseTable">
+<tr>
+<th>ID</th>
+<th>Course</th>
+<th>Fee</th>
+<th>Action</th>
+</tr>
+</table>
+
+</div>
+
+<script>
+fetch("CourseListServlet")
+.then(res=>res.json())
+.then(data=>{
+
+data.forEach(c=>{
+document.getElementById("courseTable").innerHTML+=`
+<tr>
+<td>${c.id}</td>
+<td>${c.name}</td>
+<td>₹${c.fee}</td>
+<td>
+<a class="btn delete" href="DeleteCourseServlet?id=${c.id}"
+onclick="return confirm('Delete course?')">Delete</a>
+</td>
+</tr>`;
+});
+
+});
+</script>
+
+</body>
+</html>

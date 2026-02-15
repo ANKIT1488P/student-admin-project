@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Student Panel</h2>
+  <a href="student-form.html">Dashboard</a>
+  <a href="LogoutServlet">Logout</a>
+</div>
+
+<div class="main">
+<h1 style="margin-bottom:20px;">Student Registration</h1>
+
+<!-- 🔥 FULL FORM START -->
+<form action="StudentServlet" method="post" enctype="multipart/form-data">
+
+<input type="hidden" name="cameraPhoto" id="cameraPhoto">
+
+<div class="student-card">
+
+<!-- LEFT -->
+<div class="student-right">
+<div class="form-box" style="max-width:100%">
+
+<h3>Personal Information</h3>
+
+<div class="info-grid">
+<input name="firstName" placeholder="First Name" required>
+<input name="middleName" placeholder="Middle Name">
+<input name="lastName" placeholder="Last Name" required>
+<input name="phone" placeholder="Phone Number" required>
+</div>
+
+<textarea name="address" placeholder="Full Address" required></textarea>
+
+<h3>Course & Fee</h3>
+
+<div class="info-grid">
+<select name="course" id="courseSelect" required>
+<option value="">Select Course</option>
+</select>
+
+<select name="subject" id="subjectSelect" required>
+<option value="">Select Subject</option>
+</select>
+
+<input id="totalFee" name="totalFee" placeholder="Total Fee" readonly>
+
+<input id="paidFee" name="paidFee" type="number"
+placeholder="Paid Fee"
+oninput="calculateRemaining()" required>
+
+<input id="remainingFee" name="remainingFee"
+placeholder="Remaining Fee" readonly>
+</div>
+
+<br>
+<button class="btn" type="submit">Submit</button>
+
+</div>
+</div>
+
+<!-- RIGHT PHOTO -->
+<div class="student-left">
+
+<h3 style="margin-bottom:15px">Profile Photo</h3>
+
+<img id="preview" class="avatar">
+
+<!-- 🔥 PHOTO INPUT MUST BE INSIDE FORM -->
+<input type="file" name="photo" id="fileUpload" accept="image/*"
+onchange="uploadPhoto(event)" hidden>
+
+<button class="btn" type="button"
+onclick="document.getElementById('fileUpload').click()">
+Upload Photo
+</button>
+
+<br><br>
+
+<video id="camera" autoplay hidden style="width:100%;border-radius:10px"></video>
+
+<button class="btn" type="button" onclick="startCamera()">Open Camera</button>
+
+<br><br>
+
+<button class="btn" type="button" onclick="capturePhoto()">Capture</button>
+
+</div>
+
+</div>
+</form>
+<!-- 🔥 FORM END -->
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
